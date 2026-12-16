@@ -4,10 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  {% block og %}
+    {%- if page is defined -%}
+      {{<og
+        title={page.title}
+        url={page.permalink}
+        site_name={config.title}
+        description={page.description or ""}
+        type={page.extra?.og_type or "article"}
+        image={page.extra?.og_image or "assets/og.webp"}
+        author={page.extra?.author or ""}
+      />}}
+    {%- elif section is defined -%}
+      {{<og
+        title={section.title}
+        url={section.permalink}
+        site_name={config.title}
+        description={section.description or ""}
+        type={section.extra?.og_type or "article"}
+        image={section.extra?.og_image or "assets/og.webp"}
+        author={section.extra?.author or ""}
+      />}}
+    {%- else -%}
+      {{<og
+        title={config.title}
+        url={config.base_url}
+        site_name={config.title}
+        description={config.description or ""}
+      />}}
+    {%- endif -%}
+  {% endblock og %}
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://plausible.io/js/pa-WrgzygFE58euGRTCLPVGd.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      hashBasedRouting: true
+    });
+  </script>
   {% block head_extra %}{% endblock head_extra %}
 </head>
 <body>

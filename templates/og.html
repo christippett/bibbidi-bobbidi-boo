@@ -1,0 +1,33 @@
+{% component og(
+  title: string,
+  url: string,
+  site_name: string = "",
+  description: string = "",
+  type: string = "website",
+  image: string = "assets/og.webp",
+  author: string = ""
+) %}
+{%- set image_url = get_url(path=image) -%}
+{%- if description %}
+  <meta name="description" content="{{ description }}" />
+{%- endif %}
+{%- if site_name %}
+  <meta property="og:site_name" content="{{ site_name }}" />
+{%- endif %}
+  <meta property="og:title" content="{{ title }}" />
+{%- if description %}
+  <meta property="og:description" content="{{ description }}" />
+{%- endif %}
+  <meta property="og:type" content="{{ type }}" />
+  <meta property="og:url" content="{{ url }}" />
+  <meta property="og:image" content="{{ image_url }}" />
+{%- if type == "article" and author %}
+  <meta property="article:author" content="{{ author }}" />
+{%- endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ title }}" />
+{%- if description %}
+  <meta name="twitter:description" content="{{ description }}" />
+{%- endif %}
+  <meta name="twitter:image" content="{{ image_url }}" />
+{% endcomponent og %}

@@ -1,10 +1,11 @@
 +++
 title = "On the Vanishing of the Salagadoola–Mechicca–Boola Monomial and Associated Cubic Degeneracies in Commutative Rings"
+description = "Algebraic, geometric, and arithmetic analysis of the overdetermined Salagadoola–Mechicca–Boola polynomial system and its cubic degeneracy over commutative unital rings."
 template = "index.html"
 
 [extra]
 author = "Mr. H. Garrison"
-affiliation = "Department of Pure Mathematics, Northbridge Institute for Algebraic Studies"
+affiliation = "Division of Primary Arithmetic and Algebraic Studies, South Park Elementary"
 published = "May 11, 2011"
 journal = "Journal of Mathematical Research"
 volume = "Vol. 15, No. 3, pp. 123–456"

@@ -2,12 +2,23 @@
 
 {% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
 
+{% block og %}
+  {{<og
+    title={page.title ~ " — " ~ config.title}
+    url={page.permalink}
+    site_name={config.title}
+    description={page.description or (page.extra.role ~ ", " ~ page.extra.department)}
+    type="profile"
+    image={page.extra?.og_image or page.extra?.photo or "assets/og.webp"}
+  />}}
+{% endblock og %}
+
 {% block breadcrumb %}
 <a href="/">Home</a>
 <span class="sep" aria-hidden="true">›</span>
 <a href="/#abstract">Mathematics</a>
 <span class="sep" aria-hidden="true">›</span>
-<a href="/authors/john-q-mathematician/">Authors</a>
+<a href="/authors/mr-garrison/">Authors</a>
 <span class="sep" aria-hidden="true">›</span>
 <span class="current">{{ page.title }}</span>
 {% endblock breadcrumb %}
@@ -27,7 +38,7 @@
     <img
       class="author-photo"
       src="/{{ page.extra.photo }}"
-      alt="Portrait of Professor {{ page.title }} in front of a chalkboard"
+      alt="Portrait of {{ page.title }}"
     >
     <div>
       <h1 class="author-name">{{ page.title }}</h1>

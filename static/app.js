@@ -2,28 +2,58 @@
   // 1. Scroll-spy for left sidebar navigation
   const navLinks = Array.from(document.querySelectorAll('.sidebar-nav a'));
   const sections = navLinks
-    .map((a) => document.querySelector(a.getAttribute('href')))
+    .map((a) => {
+      const href = a.getAttribute('href') || '';
+      return href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    })
     .filter(Boolean);
 
   function setActiveLink(id) {
     navLinks.forEach((a) => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+      const active = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('active', active);
+      if (active) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
+      }
     });
   }
 
-  if (sections.length > 0 && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveLink(visible[0].target.id);
+  if (sections.length > 0) {
+    let ticking = false;
+
+    function updateActiveSection() {
+      ticking = false;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActiveLink(sections[sections.length - 1].id);
+        return;
+      }
+
+      const offset = 120;
+      let current = sections[0];
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= offset) {
+          current = sec;
+        } else {
+          break;
         }
-      },
-      { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
+      }
+      setActiveLink(current.id);
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveSection);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActiveSection();
   }
 
   navLinks.forEach((link) => {
@@ -124,10 +154,10 @@
       keywords: 'atiyah macdonald cox little oshea eisenbud david hoffman livingston golan references'
     },
     {
-      title: 'John Q. Mathematician — Author Biography',
-      meta: 'Author · Western University',
-      url: `${root}authors/john-q-mathematician/#about`,
-      keywords: 'john mathematician professor biography western university logic algebra topology'
+      title: 'Mr. H. Garrison — Author Biography',
+      meta: 'Author · South Park Elementary',
+      url: `${root}authors/mr-garrison/#about`,
+      keywords: 'mr garrison herbert garrison h garrison south park elementary biography mechanical engineering commutative algebra pedagogy'
     }
   ];
 

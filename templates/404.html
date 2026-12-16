@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found — {{ config.title }}{% endblock title %}
+
+{% block og %}
+  {{<og
+    title={"Not Found — " ~ config.title}
+    url={get_url(path="404.html")}
+    site_name={config.title}
+    description="The requested manuscript or archival path could not be found."
+    type="website"
+    image="assets/garrison-2.webp"
+  />}}
+{% endblock og %}
+
+{% block head_extra %}
+    <script>document.addEventListener('DOMContentLoaded', function () { plausible('404'); });</script>
+{% endblock head_extra %}
+
+{% block breadcrumb %}
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">›</span>
+<span class="current">404</span>
+{% endblock breadcrumb %}
+
+{% block content %}
+<aside class="sidebar" aria-label="Archive navigation">
+  <h2 class="sidebar-label">Archive</h2>
+  <ul class="sidebar-nav">
+    <li><a href="/">Current Paper</a></li>
+    <li><a href="/authors/mr-garrison/">Mr. H. Garrison</a></li>
+  </ul>
+</aside>
+
+<article class="content-col error-article">
+  <p class="error-code">Error 404 · Unindexed Record</p>
+  <h1 class="paper-title">Document Not Found</h1>
+  <p class="error-lead">
+    The requested manuscript, theorem, or archival path has vanished identically (<em>x</em> = 0) or was never deposited in this collection.
+  </p>
+
+  <figure class="author-figure error-figure">
+    <img
+      src="/assets/garrison-2.webp"
+      alt="Mr. Garrison holding teaching assistant Mr. Hat and staring directly at the camera from his classroom desk"
+    >
+    <figcaption>
+      Mr. Garrison and instructional aide Mr. Hat reviewing an invalid archival citation at South Park Elementary.
+    </figcaption>
+  </figure>
+
+  <div class="error-actions">
+    <a class="action-btn" href="/">
+      <img src="/assets/icons/01-open-book.svg" alt="">
+      <span>Return to Paper</span>
+    </a>
+    <a class="action-btn" href="/authors/mr-garrison/">
+      <img src="/assets/icons/06-document-with-text-lines.svg" alt="">
+      <span>Author Biography</span>
+    </a>
+  </div>
+</article>
+{% endblock content %}
