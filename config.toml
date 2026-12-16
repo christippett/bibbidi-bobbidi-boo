@@ -1,0 +1,8 @@
+base_url = "http://127.0.0.1:1111"
+title = "Research Archive"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[extra]
+katex_cdn = "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist"

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ config.extra.katex_cdn }}/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="{{ config.extra.katex_cdn }}/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="{{ config.extra.katex_cdn }}/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false },
+        { left: "\\[", right: "\\]", display: true }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+{% endblock head_extra %}
+
+{% block breadcrumb %}
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">›</span>
+<a href="#abstract">Mathematics</a>
+<span class="sep" aria-hidden="true">›</span>
+<span class="current">Papers</span>
+{% endblock breadcrumb %}
+
+{% block content %}
+<aside class="sidebar" aria-label="Table of contents">
+  <h2 class="sidebar-label">Contents</h2>
+  <ul class="sidebar-nav">
+    {% for h in section.toc %}
+      <li><a href="#{{ h.id }}"{% if loop.first %} class="active"{% endif %}>{{ h.title }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>
+
+<article class="content-col paper-article">
+  <header>
+    <h1 class="paper-title">{{ section.title }}</h1>
+    <p class="paper-author"><a href="/authors/john-q-mathematician/">{{ section.extra.author }}</a></p>
+    <p class="paper-affiliation">{{ section.extra.affiliation }}</p>
+
+    <div class="paper-meta">
+      <span>Published: {{ section.extra.published }}</span>
+      <span class="meta-sep" aria-hidden="true">|</span>
+      <span>{{ section.extra.journal }}</span>
+      <span class="meta-sep" aria-hidden="true">|</span>
+      <span>{{ section.extra.volume }}</span>
+    </div>
+    <div class="paper-doi">
+      DOI: <a href="https://doi.org/{{ section.extra.doi }}" target="_blank" rel="noopener">{{ section.extra.doi }}</a>
+    </div>
+
+    <div class="paper-actions">
+      <button id="cite-btn" class="action-btn" type="button" aria-expanded="false" aria-controls="cite-popover">
+        <img src="/assets/icons/03-double-quotation-marks.svg" alt="">
+        <span>Cite this paper</span>
+      </button>
+      <button id="pdf-btn" class="action-btn" type="button">
+        <img src="/assets/icons/04-document-with-folded-corner-and-text-lin.svg" alt="">
+        <span>Download PDF (1.2 MB)</span>
+      </button>
+
+      <div id="cite-popover" class="cite-popover" role="dialog" aria-label="Citation formats">
+        <div class="cite-popover-head">
+          <span>BibTeX Citation</span>
+        </div>
+        <pre id="cite-bibtex" class="cite-text">{{ section.extra.bibtex }}</pre>
+        <button id="copy-cite-btn" class="cite-copy-btn" type="button">Copy BibTeX</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="paper-body">
+    {{ section.content | safe }}
+  </div>
+</article>
+{% endblock content %}

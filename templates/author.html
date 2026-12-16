@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+
+{% block breadcrumb %}
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">›</span>
+<a href="/#abstract">Mathematics</a>
+<span class="sep" aria-hidden="true">›</span>
+<a href="/authors/john-q-mathematician/">Authors</a>
+<span class="sep" aria-hidden="true">›</span>
+<span class="current">{{ page.title }}</span>
+{% endblock breadcrumb %}
+
+{% block content %}
+<aside class="sidebar" aria-label="Author navigation">
+  <h2 class="sidebar-label">Author</h2>
+  <ul class="sidebar-nav">
+    {% for h in page.toc %}
+      <li><a href="#{{ h.id }}"{% if loop.first %} class="active"{% endif %}>{{ h.title }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>
+
+<div class="content-col author-article">
+  <section class="author-hero">
+    <img
+      class="author-photo"
+      src="/{{ page.extra.photo }}"
+      alt="Portrait of Professor {{ page.title }} in front of a chalkboard"
+    >
+    <div>
+      <h1 class="author-name">{{ page.title }}</h1>
+      <p class="author-role">{{ page.extra.role }}</p>
+      <p class="author-dept">{{ page.extra.department }}</p>
+
+      <ul class="author-contact-list">
+        <li class="author-contact-item">
+          <img src="/assets/icons/05-envelope.svg" alt="">
+          <a href="mailto:{{ page.extra.email }}">{{ page.extra.email }}</a>
+        </li>
+        <li class="author-contact-item">
+          <img src="/assets/icons/06-document-with-text-lines.svg" alt="">
+          <span>{{ page.extra.address | safe }}</span>
+        </li>
+        <li class="author-contact-item">
+          <img src="/assets/icons/07-diagonal-chain-link.svg" alt="">
+          <a href="{{ page.extra.website }}" target="_blank" rel="noopener">{{ page.extra.website }}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="author-body">
+    {{ page.content | safe }}
+  </div>
+</div>
+{% endblock content %}

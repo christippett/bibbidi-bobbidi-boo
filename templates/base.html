@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand" href="/">
+          <img src="/assets/icons/01-open-book.svg" alt="">
+          <span>{{ config.title }}</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          {% block breadcrumb %}{% endblock breadcrumb %}
+        </nav>
+      </div>
+
+      <div class="search-wrap">
+        <img src="/assets/icons/02-magnifying-glass.svg" alt="">
+        <input
+          id="paper-search"
+          class="search-input"
+          type="search"
+          placeholder="Search papers..."
+          aria-label="Search papers"
+          autocomplete="off"
+        >
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <script>
+    window.ARCHIVE_ROOT = "/";
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>
