@@ -23,7 +23,7 @@ Garrison's career has been marked by several notable leaves of absence from publ
 
 <div class="author-gallery">
   <figure class="author-figure">
-    <video class="author-media" src="/assets/garrison-1.mp4" poster="/assets/garrison-1.webp" preload="none" loop muted playsinline aria-label="Mr. Garrison lecturing at the chalkboard on comparative political history at South Park Elementary"></video>
+    <img src="/assets/garrison-1.webp" data-animated-src="/assets/garrison-1.avif" alt="Mr. Garrison lecturing at the chalkboard on comparative political history at South Park Elementary">
     <figcaption>Mr. Garrison lecturing on comparative political structures and historical lineages at South Park Elementary.</figcaption>
   </figure>
   <figure class="author-figure">

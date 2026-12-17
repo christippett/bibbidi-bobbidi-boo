@@ -198,14 +198,22 @@
     });
   }
 
-  // 4. Lazy-load looping figure videos after initial page load
+  // 4. Lazy-load animated replacement images after initial page load
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const lazyVideos = document.querySelectorAll('video.author-media[preload="none"]');
-    if (lazyVideos.length > 0) {
-      const start = () => {
-        const playVideo = (v) => {
-          v.preload = 'auto';
-          v.play().catch(() => {});
+    const animatedImgs = document.querySelectorAll('img[data-animated-src]');
+    if (animatedImgs.length > 0) {
+      const upgrade = () => {
+        const loadImg = (img) => {
+          const src = img.dataset.animatedSrc;
+          if (!src) return;
+          const preload = new Image();
+          preload.src = src;
+          (preload.decode ? preload.decode() : new Promise((res, rej) => {
+            preload.onload = res;
+            preload.onerror = rej;
+          }))
+            .then(() => { img.src = src; })
+            .catch(() => {});
         };
 
         if ('IntersectionObserver' in window) {
@@ -213,19 +221,19 @@
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               io.unobserve(entry.target);
-              playVideo(entry.target);
+              loadImg(entry.target);
             });
           }, { rootMargin: '200px' });
-          lazyVideos.forEach((v) => io.observe(v));
+          animatedImgs.forEach((img) => io.observe(img));
         } else {
-          lazyVideos.forEach(playVideo);
+          animatedImgs.forEach(loadImg);
         }
       };
 
       if (document.readyState === 'complete') {
-        start();
+        upgrade();
       } else {
-        window.addEventListener('load', start, { once: true });
+        window.addEventListener('load', upgrade, { once: true });
       }
     }
   }
