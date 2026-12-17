@@ -9,8 +9,8 @@ affiliation = "Division of Primary Arithmetic and Algebraic Studies, South Park 
 published = "May 11, 2011"
 journal = "Journal of Mathematical Research"
 volume = "Vol. 15, No. 3, pp. 123–456"
-doi = "10.1234/jmr.1950.0123"
-arxiv = "arXiv:2612.04192v1 [math.AC] 16 Dec 2026"
+doi = "10.1234/jmr.2011.0123"
+arxiv = "arXiv:1105.4192v1 [math.AC] 11 May 2011"
 bibtex = """@article{garrison2011salagadoola,
   author  = {Garrison, H.},
   title   = {On the Vanishing of the Salagadoola--Mechicca--Boola Monomial and Associated Cubic Degeneracies in Commutative Rings},
@@ -19,7 +19,7 @@ bibtex = """@article{garrison2011salagadoola,
   volume  = {15},
   number  = {3},
   pages   = {123--456},
-  doi     = {10.1234/jmr.1950.0123}
+  doi     = {10.1234/jmr.2011.0123}
 }"""
 +++
 
@@ -32,7 +32,7 @@ $$x = \text{salagadoola}\cdot\text{mechicca}\cdot\text{boola}, \qquad y = \text{
 subject to the additive absorption relation $x + y = y$ and the cubic perturbation identity $x = \text{bibbidi} - \text{bobbidi}^3 - \text{boo}$. Working over an arbitrary commutative unital ring $R$, we establish the necessity of additive cancellation in deriving the triviality condition $x = 0$ and exhibit counterexamples in idempotent semirings where absorption fails to force nullity. Via an explicit reduced Gröbner basis computation under a lexicographic monomial ordering, we prove that the simultaneous satisfaction of the linear and cubic constraints decouples $y$ from both $\text{bibbidi}$ and $\text{boo}$, forcing the exact univariate reduction $y = \text{bobbidi}(\text{bobbidi} - 1)(\text{bobbidi} + 1)$. We further determine the Krull dimension, primary decomposition, and singular locus of the associated affine scheme, establish universal divisibility $6 \mid y$ over $\mathbb{Z}$, and classify all finite fields over which the system undergoes total collapse.
 
 <p class="keywords-row"><strong>Keywords:</strong> Commutative algebra; Additive absorption; Reduced Gröbner bases; Cubic degeneracies; Primary decomposition.</p>
-<p class="keywords-row" style="margin-top: 6px;"><strong>MSC 2020:</strong> 13A15, 13P10, 14R10, 16Y60. &middot; <code>arXiv:2612.04192v1 [math.AC]</code></p>
+<p class="keywords-row" style="margin-top: 6px;"><strong>MSC 2010:</strong> 13A15, 13P10, 14R10, 16Y60. &middot; <code>arXiv:1105.4192v1 [math.AC]</code></p>
 
 ## 1. Introduction
 
@@ -184,7 +184,7 @@ Two natural generalizations merit further investigation:
 ## References
 
 1. M. F. Atiyah and I. G. MacDonald, *Introduction to Commutative Algebra*, Addison-Wesley, Reading, MA, 1969.
-2. D. A. Cox, J. Little, and D. O'Shea, *Ideals, Varieties, and Algorithms: An Introduction to Computational Algebraic Geometry and Commutative Algebra*, 4th ed., Springer, Cham, 2015.
+2. D. A. Cox, J. Little, and D. O'Shea, *Ideals, Varieties, and Algorithms: An Introduction to Computational Algebraic Geometry and Commutative Algebra*, 3rd ed., Springer, New York, 2007.
 3. D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Graduate Texts in Mathematics, Vol. 150, Springer-Verlag, New York, 1995.
 4. M. David, A. Hoffman, and J. Livingston, *On certain combinatorial and phonetic transformations in mid-century vocal literature*, Walt Disney Music Co., Burbank, CA, 1950.
 5. J. S. Golan, *Semirings and Their Applications*, Kluwer Academic Publishers, Dordrecht, 1999.
