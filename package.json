@@ -1,0 +1,14 @@
+{
+	"name": "bbboo",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "zola serve",
+		"build": "zola build",
+		"deploy": "zola build && cf deploy public",
+		"preview": "zola build && cf previews deploy public"
+	},
+	"devDependencies": {
+		"cf": "^1.1.0"
+	}
+}
