@@ -197,4 +197,36 @@
       }
     });
   }
+
+  // 4. Lazy-load looping figure videos after initial page load
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lazyVideos = document.querySelectorAll('video.author-media[preload="none"]');
+    if (lazyVideos.length > 0) {
+      const start = () => {
+        const playVideo = (v) => {
+          v.preload = 'auto';
+          v.play().catch(() => {});
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              io.unobserve(entry.target);
+              playVideo(entry.target);
+            });
+          }, { rootMargin: '200px' });
+          lazyVideos.forEach((v) => io.observe(v));
+        } else {
+          lazyVideos.forEach(playVideo);
+        }
+      };
+
+      if (document.readyState === 'complete') {
+        start();
+      } else {
+        window.addEventListener('load', start, { once: true });
+      }
+    }
+  }
 })();

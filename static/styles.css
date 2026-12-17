@@ -772,7 +772,8 @@ mjx-container[jax="CHTML"][display="true"] {
   margin: 0;
 }
 
-.author-figure img {
+.author-figure img,
+.author-figure video {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
